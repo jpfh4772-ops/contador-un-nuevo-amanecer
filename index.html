@@ -178,15 +178,23 @@
   transform: scale(1.06);
 }
 
-/* PANTALLA DE CELEBRACIÓN */
+
+/* ======================================
+   PANTALLA DE CELEBRACIÓN
+====================================== */
+
 .celebration-screen {
   display: none;
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   z-index: 20;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at center, #132b48 0%, #071526 55%, #020711 100%);
+  background: #020711;
+  box-sizing: border-box;
 }
 
 .celebration-screen.active {
@@ -201,31 +209,65 @@
   to { opacity: 1; }
 }
 
-/* LIENZO DE FUEGOS ARTIFICIALES */
-#fireworksCanvas {
+/* VIDEO DE FONDO */
+
+.celebration-video {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
 }
 
-/* TEXTO CENTRAL */
+/* CAPA OSCURA */
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(3, 10, 25, 0.15),
+    rgba(3, 10, 25, 0.40)
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* FUEGOS ARTIFICIALES */
+
+#fireworksCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* CONTENIDO CENTRAL */
+
 .celebration-content {
   position: absolute;
-  z-index: 3;
-
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 
   width: 90%;
   max-width: 750px;
+  max-height: 95%;
+  overflow-y: auto;
   box-sizing: border-box;
+  padding: 20px;
 
   text-align: center;
-  padding: 20px;
+  z-index: 3;
 }
+
+/* DECORACIÓN */
 
 .celebration-decoration {
   color: #f8dfa0;
@@ -234,6 +276,8 @@
   margin-bottom: 20px;
   text-shadow: 0 0 20px #f5c75e;
 }
+
+/* TÍTULO */
 
 .celebration-content h1 {
   color: #fff0c5;
@@ -245,6 +289,8 @@
     0 3px 8px rgba(0,0,0,.8),
     0 0 25px rgba(255,210,120,.65);
 }
+
+/* AÑO */
 
 .year {
   color: #f8dfa0;
@@ -260,15 +306,28 @@
 
 @keyframes yearGlow {
   from { text-shadow: 0 0 15px #dba94c; }
-  to { text-shadow: 0 0 45px #ffdf8c, 0 0 75px #b88636; }
+  to {
+    text-shadow:
+      0 0 45px #ffdf8c,
+      0 0 75px #b88636;
+  }
 }
+
+/* LÍNEA DECORATIVA */
 
 .celebration-line {
   width: min(350px, 70%);
   height: 1px;
   margin: 20px auto;
-  background: linear-gradient(90deg, transparent, #f8dfa0, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f8dfa0,
+    transparent
+  );
 }
+
+/* MENSAJE */
 
 .celebration-message {
   color: #fff0d0;
@@ -280,6 +339,8 @@
   text-shadow: 0 2px 8px #000;
 }
 
+/* FRASE FINAL */
+
 .celebration-footer {
   color: #e9c77f;
   font-size: clamp(.9rem, 1.8vw, 1.2rem);
@@ -287,7 +348,8 @@
   margin-top: 25px;
 }
 
-/* BOTÓN PARA VOLVER */
+/* BOTÓN VOLVER */
+
 .back-button {
   pointer-events: auto;
   margin-top: 35px;
@@ -307,6 +369,8 @@
   color: white;
   transform: scale(1.05);
 }
+
+/* AJUSTES PARA CELULARES */
 
 @media (max-width: 650px) {
   .celebrate-button {
@@ -328,117 +392,6 @@
     margin-top: 20px;
     padding: 12px 18px;
   }
- /* FONDO DE VIDEO DE CELEBRACIÓN */
-.celebration-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  transform: none;
-  z-index: 0;
-}
-}
-
-/* CAPA OSCURA PARA DAR LEGIBILIDAD */
-.video-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(3, 10, 25, 0.20),
-    rgba(3, 10, 25, 0.40)
-  );
-  z-index: 1;
-}
-
-/* FUEGOS ARTIFICIALES ENCIMA DEL VIDEO */
-#fireworksCanvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* CONTENIDO DE CELEBRACIÓN */
-.celebration-content {
-  position: relative;
-  z-index: 3;
- /* CENTRAR EL CONTENIDO DE CELEBRACIÓN */
-.celebration-content {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  width: 90%;
-  max-width: 750px;
-  box-sizing: border-box;
-  padding: 20px;
-
-  text-align: center;
-  z-index: 3;
-/* CORRECCIÓN GENERAL DE PANTALLA */
-.celebration-screen {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  overflow: hidden !important;
-}
-
-/* VIDEO A PANTALLA COMPLETA */
-.celebration-video {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  transform: none !important;
-  z-index: 0 !important;
-}
-
-/* CAPA OSCURA */
-.video-overlay {
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 1 !important;
-}
-
-/* FUEGOS ARTIFICIALES */
-#fireworksCanvas {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  z-index: 2 !important;
-  pointer-events: none;
-}
-
-/* TEXTOS Y BOTÓN */
-.celebration-content {
-  position: absolute !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
-
-  width: 90vw !important;
-  max-width: 750px !important;
-  box-sizing: border-box !important;
-
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-
-  text-align: center !important;
-  color: white !important;
-  z-index: 3 !important;
 }
 </style>
 </head>
