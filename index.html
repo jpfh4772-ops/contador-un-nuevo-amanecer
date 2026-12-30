@@ -611,9 +611,11 @@ function animateFireworks() {
   const width = window.innerWidth;
   const height = window.innerHeight;
 
-  ctx.fillStyle = "rgba(5, 15, 30, 0.22)";
-  ctx.fillRect(0, 0, width, height);
+  ctx.globalCompositeOperation = "destination-out";
+ctx.fillStyle = "rgba(0, 0, 0, 0.18)";
+ctx.fillRect(0, 0, width, height);
 
+ctx.globalCompositeOperation = "source-over";
   // Cohetes
   for (let i = fireworks.length - 1; i >= 0; i--) {
     const f = fireworks[i];
@@ -668,9 +670,7 @@ function startFireworks() {
   fireworksRunning = true;
   resizeFireworks();
 
-  ctx.fillStyle = "#050f1e";
-  ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   launchFirework();
   launchFirework();
 
