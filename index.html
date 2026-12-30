@@ -461,6 +461,7 @@
     $("fullscreen").textContent = document.fullscreenElement ? "Salir de pantalla completa" : "Pantalla completa";
   });
  // ======================================
+// ======================================
 // CAMBIO ENTRE CONTADOR Y CELEBRACIÓN
 // ======================================
 
@@ -485,17 +486,17 @@ function showCelebration(addHistory = true) {
   }
 }
 
-  startFireworks();
-}
-
 function showCountdown() {
   celebrationScreen.classList.remove("active");
-  stopFireworks();
- const video = document.getElementById("celebrationVideo");
 
-if (video) {
-  video.pause();
-  video.currentTime = 0;
+  stopFireworks();
+
+  const video = document.getElementById("celebrationVideo");
+
+  if (video) {
+    video.pause();
+    video.currentTime = 0;
+  }
 }
 
 celebrateButton.addEventListener("click", () => {
@@ -518,7 +519,6 @@ window.addEventListener("popstate", () => {
     showCountdown();
   }
 });
-
 
 // ======================================
 // ======================================
