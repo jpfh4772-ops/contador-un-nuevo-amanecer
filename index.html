@@ -29,7 +29,7 @@
   .timer-area {
     position: absolute;
     left: 50%;
-    top: 52%;
+    top: 55%;
     transform: translate(-50%, -50%);
     width: min(70vw, 1050px);
     text-align: center;
@@ -78,12 +78,12 @@
   }
    /* Mensajes debajo del contador */
   .message-area {
-    margin-top: clamp(35px, 6vh, 75px);
+    margin-top: clamp(25px, 4vh, 45px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 28vh;
-    padding-bottom: 2vh;
+    min-height: 27vh;
+    padding-bottom: 1vh;
     text-align: center;
   }
 
@@ -181,10 +181,7 @@
           y confiando en sus promesas. Porque en Cristo somos una familia.
         </div>
       </div>
-      <div class="labels" id="labels">
-        <div class="label">HORAS</div>
-        <div class="label">MINUTOS</div>
-        <div class="label">SEGUNDOS</div>
+      <div class="labels" id="labels" style="display:none;"></div>
       </div>
     </section>
   </main>
