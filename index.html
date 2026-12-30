@@ -29,7 +29,7 @@
   .timer-area {
     position: absolute;
     left: 50%;
-    top: 55%;
+    top: 52%;
     transform: translate(-50%, -50%);
     width: min(70vw, 1050px);
     text-align: center;
@@ -76,6 +76,43 @@
     border-top: 1px solid rgba(231,196,119,.65);
     padding-top: .5em;
   }
+   /* Mensajes debajo del contador */
+  .message-area {
+    margin-top: clamp(35px, 6vh, 75px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 28vh;
+    padding-bottom: 2vh;
+    text-align: center;
+  }
+
+  .verse-text {
+    color: #f8dfa0;
+    font-size: clamp(1.2rem, 2.3vw, 2rem);
+    line-height: 1.5;
+    text-shadow: 0 2px 8px rgba(0,0,0,.9);
+    margin: 0;
+  }
+
+  .verse-reference {
+    color: #e8c77e;
+    font-size: clamp(.85rem, 1.3vw, 1.15rem);
+    letter-spacing: .22em;
+    font-weight: bold;
+    margin-top: 14px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.9);
+  }
+
+  .unity-message {
+    color: #f5e5bd;
+    font-size: clamp(1rem, 1.65vw, 1.4rem);
+    line-height: 1.7;
+    letter-spacing: .035em;
+    max-width: 900px;
+    margin: 35px auto 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,.95);
+  }
   .finished {
     font-size: clamp(2.6rem, 7vw, 7rem);
     letter-spacing: .04em;
@@ -102,6 +139,21 @@
     .timer-area { width: 94vw; top: 55%; }
     .timer { font-size: clamp(2.5rem, 12vw, 5rem); gap: 5px; }
     .labels { font-size: clamp(.62rem, 2.5vw, .9rem); letter-spacing: .08em; }
+       .message-area {
+      min-height: 25vh;
+      margin-top: 4vh;
+      padding-bottom: 1vh;
+    }
+
+    .verse-text {
+      font-size: clamp(1rem, 4vw, 1.3rem);
+    }
+
+    .unity-message {
+      font-size: clamp(.85rem, 3.2vw, 1.05rem);
+      line-height: 1.5;
+      margin-top: 25px;
+    }
   }
 </style>
 </head>
@@ -114,6 +166,20 @@
         <span class="unit" id="minutes">00</span>
         <span class="separator">:</span>
         <span class="unit" id="seconds">00</span>
+      </div>
+           <div class="message-area">
+        <div class="verse">
+          <p class="verse-text">
+            «¡Mirad cuán bueno y cuán delicioso es habitar los hermanos juntos en armonía!»
+          </p>
+          <p class="verse-reference">SALMOS 133:1</p>
+        </div>
+
+        <div class="unity-message">
+          Unidos en un mismo sentir, en una misma fe y con un mismo corazón,
+          esperamos juntos la llegada de un nuevo año, dando gracias a Dios
+          y confiando en sus promesas. Porque en Cristo somos una familia.
+        </div>
       </div>
       <div class="labels" id="labels">
         <div class="label">HORAS</div>
